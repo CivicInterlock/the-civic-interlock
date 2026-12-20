@@ -113,7 +113,7 @@
             <div>✓ <strong class="text-slate-900">No Money Needed:</strong> Tracks labor and donations via RUs.</div>
             <div>✓ <strong class="text-slate-900">No Central Authority:</strong> Runs locally on clipboards.</div>
             <div>✓ <strong class="text-slate-900">Permanent Backing:</strong> Shelves stocked before credits move.</div>
-            <div>✓ <strong class="text-slate-900">Self-Funding:</strong> Funds projects via a non-tax drip.</div>
+            <div>✓ <strong class="text-slate-900">Self-Funding:</strong> 50/50 store split burns half and funds the treasury.</div>
           </div>
         </div>
 
@@ -258,7 +258,7 @@
               </ul>
             </section>
 
-            <!-- INTERACTIVE TREASURY CALCULATOR -->
+<!-- INTERACTIVE TREASURY CALCULATOR -->
             <article class="bg-slate-900 text-white rounded-2xl p-5 md:p-8 shadow-xl relative overflow-hidden my-8">
               <div class="absolute top-0 right-0 w-64 h-64 bg-emerald-500 opacity-10 blur-[80px] pointer-events-none"></div>
               <header class="border-b border-slate-700 pb-4 mb-6 flex flex-col md:flex-row md:items-end justify-between gap-4 relative z-10">
@@ -266,7 +266,7 @@
                   <span class="font-mono text-[10px] text-emerald-400 uppercase tracking-widest font-bold">// Live Telemetry</span>
                   <h3 class="text-xl md:text-2xl font-black tracking-tight uppercase text-white mt-1">The Treasury Engine</h3>
                   <p class="text-xs text-slate-400 font-sans mt-2 max-w-md leading-relaxed">
-                    Adjust the sliders below. Watch how everyday neighborhood trades and pantry donations automatically fund the community treasury—without a single tax.
+                    Adjust the sliders below. Every RU spent at the shared storehouse splits 50/50—half burned to prevent inflation, half routed straight to the community treasury.
                   </p>
                 </div>
               </header>
@@ -283,38 +283,33 @@
                   </div>
                   <div class="space-y-2">
                     <div class="flex justify-between items-end">
-                      <label class="text-xs font-mono text-slate-400 uppercase font-bold">Avg. Weekly Service Hours / Member</label>
-                      <span id="out-hours" class="text-lg font-black text-white font-mono">2</span>
+                      <label class="text-xs font-mono text-slate-400 uppercase font-bold">Avg. Weekly Store Spend / Member (RUs)</label>
+                      <span id="out-spend" class="text-lg font-black text-white font-mono">2.0</span>
                     </div>
-                    <input type="range" id="sim-hours" min="1" max="20" value="2" class="w-full h-2 bg-slate-700 rounded-lg appearance-none cursor-pointer accent-emerald-500" oninput="calcTreasury()">
-                    <p class="text-[10px] text-slate-500 font-mono">Neighbors trading labor (childcare, yard work, repairs).</p>
-                  </div>
-                  <div class="space-y-2">
-                    <div class="flex justify-between items-end">
-                      <label class="text-xs font-mono text-slate-400 uppercase font-bold">Avg. Weekly Donations / Member (RUs)</label>
-                      <span id="out-donations" class="text-lg font-black text-white font-mono">5</span>
-                    </div>
-                    <input type="range" id="sim-donations" min="0" max="50" value="5" class="w-full h-2 bg-slate-700 rounded-lg appearance-none cursor-pointer accent-emerald-500" oninput="calcTreasury()">
-                    <p class="text-[10px] text-slate-500 font-mono">Value of physical goods checked into the Resilience Store.</p>
+                    <input type="range" id="sim-spend" min="0.5" max="20" step="0.5" value="2" class="w-full h-2 bg-slate-700 rounded-lg appearance-none cursor-pointer accent-emerald-500" oninput="calcTreasury()">
+                    <p class="text-[10px] text-slate-500 font-mono">RUs redeemed at the shared storehouse for food, tools, or goods.</p>
                   </div>
                 </div>
 
                 <div class="lg:col-span-5 bg-slate-800/80 border border-slate-700 rounded-xl p-6 flex flex-col justify-center shadow-inner">
                   <div class="text-center space-y-4">
                     <div>
-                      <span class="block text-[10px] font-mono text-slate-400 uppercase tracking-widest">Weekly Treasury Drip</span>
-                      <div class="text-4xl md:text-5xl font-black text-emerald-400 tracking-tight mt-1" id="out-weekly-drip">
-                        +13.0 <span class="text-xl text-emerald-700">RU</span>
+                      <span class="block text-[10px] font-mono text-slate-400 uppercase tracking-widest">Weekly Treasury Inflow (50%)</span>
+                      <div class="text-4xl md:text-5xl font-black text-emerald-400 tracking-tight mt-1" id="out-weekly-treasury">
+                        +50.0 <span class="text-xl text-emerald-600/50">RU</span>
                       </div>
+                      <span class="block text-[10px] font-mono text-amber-400 uppercase tracking-widest mt-2" id="out-weekly-burn">
+                        50.0 RU Permanently Burned / Wk
+                      </span>
                     </div>
                     <div class="w-full h-[1px] bg-slate-700 my-2"></div>
                     <div>
                       <span class="block text-[10px] font-mono text-slate-400 uppercase tracking-widest">Projected Annual Reserve</span>
-                      <div class="text-3xl font-black text-white tracking-tight mt-1" id="out-annual-drip">
-                        676.0 <span class="text-base text-slate-500">RU</span>
+                      <div class="text-3xl font-black text-white tracking-tight mt-1" id="out-annual-treasury">
+                        2600.0 <span class="text-base text-slate-500">RU</span>
                       </div>
                       <p class="text-[10px] text-slate-400 font-sans mt-3 leading-relaxed">
-                        This is pure equity. It can be used to fund a public park cleanup, buy bulk wholesale tools, or issue equal dividends. <strong class="text-white">Zero extraction. Zero debt.</strong>
+                        Pure local equity for repairs, bulk tools, or equal dividends once the 15% cap triggers. <strong class="text-white">Zero extraction. Zero debt.</strong>
                       </p>
                     </div>
                   </div>
@@ -323,15 +318,14 @@
               <script>
                 function calcTreasury() {
                   const members = parseFloat(document.getElementById('sim-members').value);
-                  const hours = parseFloat(document.getElementById('sim-hours').value);
-                  const donations = parseFloat(document.getElementById('sim-donations').value);
+                  const spend = parseFloat(document.getElementById('sim-spend').value);
                   document.getElementById('out-members').innerText = members;
-                  document.getElementById('out-hours').innerText = hours;
-                  document.getElementById('out-donations').innerText = donations;
-                  const weeklyDrip = ((members * hours) / 200) + ((members * donations) / 20);
-                  const annualDrip = weeklyDrip * 52;
-                  document.getElementById('out-weekly-drip').innerHTML = `+${weeklyDrip.toFixed(1)} <span class="text-xl text-emerald-600/50">RU</span>`;
-                  document.getElementById('out-annual-drip').innerHTML = `${annualDrip.toFixed(1)} <span class="text-base text-slate-500">RU</span>`;
+                  document.getElementById('out-spend').innerText = spend.toFixed(1);
+                  const weeklySplit = (members * spend) * 0.5;
+                  const annualTreasury = weeklySplit * 52;
+                  document.getElementById('out-weekly-treasury').innerHTML = `+${weeklySplit.toFixed(1)} <span class="text-xl text-emerald-600/50">RU</span>`;
+                  document.getElementById('out-weekly-burn').innerText = `${weeklySplit.toFixed(1)} RU Permanently Burned / Wk`;
+                  document.getElementById('out-annual-treasury').innerHTML = `${annualTreasury.toFixed(1)} <span class="text-base text-slate-500">RU</span>`;
                 }
                 window.addEventListener('DOMContentLoaded', calcTreasury);
               </script>
@@ -402,17 +396,17 @@
 
             <section class="space-y-4 bg-slate-50 p-5 rounded-xl border border-slate-200">
               <h5 class="text-lg font-bold text-slate-900 flex items-center gap-2">
-                <span class="font-mono text-xs text-emerald-600 bg-white px-2 py-1 rounded border border-slate-200">02.</span> Treasury Auto-Yield
+                <span class="font-mono text-xs text-emerald-600 bg-white px-2 py-1 rounded border border-slate-200">02.</span> The 50/50 Store Split
               </h5>
-              <p class="text-sm text-slate-700 leading-relaxed">The Treasury automatically secures resilience reserves through two precise RU creation rules:</p>
+              <p class="text-sm text-slate-700 leading-relaxed">Whenever a member spends RUs at the shared storehouse, the ledger splits the transaction cleanly down the middle—no minting drips, no trade taxes:</p>
               <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs font-mono">
                 <div class="bg-white p-4 rounded-lg border border-slate-200 shadow-sm">
-                  <span class="text-amber-600 font-bold block">Volume-Sparked Float</span>
-                  <p class="text-slate-600 font-sans text-xs mt-1">For every 20 RUs created from asset donations, the Treasury creates 1 RU for the community reserve.</p>
+                  <span class="text-amber-600 font-bold block">50% Permanently Burned</span>
+                  <p class="text-slate-600 font-sans text-xs mt-1">Half of every store spend is permanently retired off the ledger, keeping circulating supply tight and preventing inflation.</p>
                 </div>
                 <div class="bg-white p-4 rounded-lg border border-slate-200 shadow-sm">
-                  <span class="text-amber-600 font-bold block">Velocity Yield</span>
-                  <p class="text-slate-600 font-sans text-xs mt-1">For every 200 RUs circulated through peer-to-peer trade, the Treasury creates 1 RU for the reserve.</p>
+                  <span class="text-emerald-700 font-bold block">50% Community Treasury</span>
+                  <p class="text-slate-600 font-sans text-xs mt-1">The other half moves directly into the community reserve to fund shared repairs, bulk tools, and public works.</p>
                 </div>
               </div>
             </section>
@@ -691,9 +685,9 @@
                   <span class="text-slate-900 font-bold block mb-1">Work Logging</span>
                   Neighbor completes 1 hr yard care → Earns 1 RU.
                 </div>
-                <div class="bg-white p-3 rounded-lg border border-slate-200 shadow-sm">
+              <div class="bg-white p-3 rounded-lg border border-slate-200 shadow-sm">
                   <span class="text-emerald-700 font-bold block mb-1">Store Claim</span>
-                  Spends 1 RU at the pantry to claim food. Backing buffer ensures shelves stay stocked.
+                  Spends 1 RU at the pantry to claim food (0.5 RU burned, 0.5 RU to community treasury).
                 </div>
               </div>
             </section>
