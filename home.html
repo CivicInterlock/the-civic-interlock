@@ -13,21 +13,20 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
     body {
-      background-color: #f8fafc; /* Daylight slate-50 */
-      color: #334155; /* slate-700 */
       font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
     }
   </style>
 </head>
-<body class="min-h-screen flex flex-col p-4 md:p-10">
+<body class="min-h-screen flex flex-col bg-gradient-to-br from-slate-50 via-emerald-50/40 to-sky-50/60 text-slate-700 p-4 md:p-10">
 
   <!-- TOP NAVIGATION -->
-  <nav class="w-full max-w-6xl mx-auto flex justify-between items-center mb-8 border-b border-slate-200 pb-4">
-    <a href="/index.html" class="font-black text-xl tracking-tight text-slate-800 uppercase hover:text-slate-900 transition">
+  <nav class="w-full max-w-6xl mx-auto flex justify-between items-center mb-8 border-b border-slate-200/80 pb-4">
+    <a href="/index.html" class="font-black text-xl tracking-tight text-slate-900 uppercase hover:text-emerald-700 transition">
       Civic Interlock
     </a>
-    <div class="flex items-center gap-2 bg-slate-200/50 px-3 py-1.5 rounded-full border border-slate-300 shadow-sm">
-      <span class="text-[10px] font-bold text-slate-700 uppercase tracking-widest">[ 100% Offline ]</span>
+    <div class="flex items-center gap-2 bg-emerald-100/80 px-3 py-1.5 rounded-full border border-emerald-200 shadow-sm">
+      <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+      <span class="text-[10px] font-bold text-emerald-800 uppercase tracking-widest">100% Offline</span>
     </div>
   </nav>
 
@@ -35,12 +34,12 @@
   <main class="max-w-6xl mx-auto w-full space-y-10">
     
     <!-- SPANNING HEADER -->
-    <header class="space-y-4 border-b border-slate-200 pb-8 w-full">
+    <header class="space-y-4 border-b border-slate-200/80 pb-8 w-full">
       <h1 class="text-4xl md:text-5xl font-black text-slate-900 tracking-tight uppercase">
-        The Neighborhood Hub
+        The Neighborhood <span class="text-emerald-600">Hub</span>
       </h1>
       
-      <div class="border-l-4 border-slate-800 pl-4 space-y-2 w-full">
+      <div class="border-l-4 border-emerald-500 pl-4 space-y-2 w-full">
         <p class="text-slate-900 font-bold uppercase tracking-widest text-sm md:text-base">
           Built by neighbors. Operated by the neighborhood.
         </p>
@@ -55,10 +54,15 @@
       
       <!-- LEFT COLUMN: THE 4-STEP SETUP -->
       <div class="lg:col-span-7">
-        <div class="bg-white border border-slate-200 p-6 md:p-8 rounded-2xl shadow-sm space-y-8">
+        <div class="bg-white border border-slate-200/90 border-t-4 border-t-emerald-500 p-6 md:p-8 rounded-2xl shadow-md space-y-8">
           
-          <div class="text-slate-900 font-black border-b border-slate-100 pb-3 uppercase tracking-widest text-sm">
-            How to start a local guild
+          <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+            <span class="text-slate-900 font-black uppercase tracking-widest text-sm">
+              How to start a local guild
+            </span>
+            <span class="text-[10px] font-bold uppercase tracking-widest text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-md">
+              4 Steps
+            </span>
           </div>
           
           <div class="space-y-8 text-slate-700">
@@ -66,14 +70,14 @@
             <!-- STEP 1 -->
             <div>
               <div class="flex items-center gap-3 mb-2">
-                <span class="flex items-center justify-center w-8 h-8 rounded-full bg-slate-100 text-slate-800 font-black text-sm border border-slate-200">1</span>
+                <span class="flex items-center justify-center w-8 h-8 rounded-full bg-slate-900 text-white font-black text-sm shadow-sm">1</span>
                 <strong class="text-slate-900 text-lg block">Stock the Hardware</strong> 
               </div>
               <p class="text-sm leading-relaxed mb-3 pl-11">
                 Gather a few neighbors, designate a shared space (a garage, pantry, or shed), and bring in spare tools, extra garden yields, and bulk goods. 
               </p>
-              <div class="ml-11 pl-4 border-l-2 border-slate-200">
-                <span class="text-xs font-bold uppercase tracking-widest text-slate-400 block mb-1">System Impact:</span>
+              <div class="ml-11 pl-4 border-l-2 border-slate-300 bg-slate-50/70 py-2 pr-3 rounded-r-lg">
+                <span class="text-[10px] font-bold uppercase tracking-widest text-slate-500 block mb-1">System Impact:</span>
                 <p class="text-sm text-slate-600 italic">This creates permanent physical collateral. Your community's safety net is backed by actual resources, not fiat debt.</p>
               </div>
             </div>
@@ -81,14 +85,14 @@
             <!-- STEP 2 -->
             <div>
               <div class="flex items-center gap-3 mb-2">
-                <span class="flex items-center justify-center w-8 h-8 rounded-full bg-slate-100 text-slate-800 font-black text-sm border border-slate-200">2</span>
+                <span class="flex items-center justify-center w-8 h-8 rounded-full bg-sky-100 text-sky-800 font-black text-sm border border-sky-200">2</span>
                 <strong class="text-slate-900 text-lg block">Log the Equity</strong> 
               </div>
               <p class="text-sm leading-relaxed mb-3 pl-11">
                 Use a simple paper ledger or a shared spreadsheet. When someone brings in items, credit their account with Resilience Units (RUs) based on the physical value they supplied.
               </p>
-              <div class="ml-11 pl-4 border-l-2 border-slate-200">
-                <span class="text-xs font-bold uppercase tracking-widest text-slate-400 block mb-1">System Impact:</span>
+              <div class="ml-11 pl-4 border-l-2 border-sky-300 bg-sky-50/50 py-2 pr-3 rounded-r-lg">
+                <span class="text-[10px] font-bold uppercase tracking-widest text-sky-700 block mb-1">System Impact:</span>
                 <p class="text-sm text-slate-600 italic">This establishes a transparent, zero-interest accounting system. Your time and resources are tracked fairly without needing a bank to hold the score.</p>
               </div>
             </div>
@@ -96,30 +100,29 @@
             <!-- STEP 3 -->
             <div>
               <div class="flex items-center gap-3 mb-2">
-                <span class="flex items-center justify-center w-8 h-8 rounded-full bg-slate-100 text-slate-800 font-black text-sm border border-slate-200">3</span>
+                <span class="flex items-center justify-center w-8 h-8 rounded-full bg-emerald-100 text-emerald-800 font-black text-sm border border-emerald-200">3</span>
                 <strong class="text-slate-900 text-lg block">Trade the Labor</strong> 
               </div>
               <p class="text-sm leading-relaxed mb-3 pl-11">
                 Neighbors post what they need and what they can offer. Fix a fence, prep a meal, or watch kids to earn RUs directly from each other. Then, spend those RUs at the storehouse.
               </p>
-              <div class="ml-11 pl-4 border-l-2 border-slate-200">
-                <span class="text-xs font-bold uppercase tracking-widest text-slate-400 block mb-1">System Impact:</span>
+              <div class="ml-11 pl-4 border-l-2 border-emerald-300 bg-emerald-50/50 py-2 pr-3 rounded-r-lg">
+                <span class="text-[10px] font-bold uppercase tracking-widest text-emerald-700 block mb-1">System Impact:</span>
                 <p class="text-sm text-slate-600 italic">Labor keeps wealth circulating locally. An hour spent fixing a roof today holds its value exactly, completely insulated from global inflation.</p>
               </div>
             </div>
 
             <!-- STEP 4 -->
-<!-- STEP 4 -->
             <div>
               <div class="flex items-center gap-3 mb-2">
-                <span class="flex items-center justify-center w-8 h-8 rounded-full bg-slate-100 text-slate-800 font-black text-sm border border-slate-200">4</span>
+                <span class="flex items-center justify-center w-8 h-8 rounded-full bg-teal-100 text-teal-800 font-black text-sm border border-teal-200">4</span>
                 <strong class="text-slate-900 text-lg block">The 50/50 Store Split</strong> 
               </div>
               <p class="text-sm leading-relaxed mb-3 pl-11">
                 Whenever RUs are spent at the shared storehouse, half are permanently burned off the ledger and half go directly into the community treasury.
               </p>
-              <div class="ml-11 pl-4 border-l-2 border-slate-200">
-                <span class="text-xs font-bold uppercase tracking-widest text-slate-400 block mb-1">System Impact:</span>
+              <div class="ml-11 pl-4 border-l-2 border-teal-300 bg-teal-50/50 py-2 pr-3 rounded-r-lg">
+                <span class="text-[10px] font-bold uppercase tracking-widest text-teal-700 block mb-1">System Impact:</span>
                 <p class="text-sm text-slate-600 italic">Burning half keeps the local supply tight and prevents inflation, while the treasury half funds shared repairs and public works without extracting a single tax dollar.</p>
               </div>
             </div>
@@ -131,46 +134,46 @@
       <!-- RIGHT COLUMN: THE CONSOLE -->
       <div class="lg:col-span-5 space-y-6">
         
-        <div class="text-slate-400 font-bold uppercase tracking-widest text-xs mb-2 pl-1">
+        <div class="text-slate-500 font-bold uppercase tracking-widest text-xs mb-2 pl-1">
           [ Core Materials ]
         </div>
 
         <div class="space-y-4">
           <!-- Primary Featured Action: Workbench/Manual -->
-          <a href="/workbench.html" class="group flex items-center justify-between w-full px-6 py-5 bg-slate-900 hover:bg-slate-800 text-white transition-all transform hover:-translate-y-1 shadow-md hover:shadow-lg rounded-xl">
+          <a href="/workbench.html" class="group flex items-center justify-between w-full px-6 py-5 bg-gradient-to-r from-slate-900 to-slate-800 hover:from-emerald-700 hover:to-teal-700 text-white transition-all duration-200 transform hover:-translate-y-1 shadow-md hover:shadow-lg rounded-xl">
             <div>
               <div class="font-black text-lg md:text-xl uppercase tracking-tight">The Operating Manual</div>
-              <div class="text-slate-400 text-[10px] md:text-xs font-bold uppercase tracking-widest mt-1">Ledger Rules & Launch Kits</div>
+              <div class="text-emerald-300/90 group-hover:text-emerald-100 text-[10px] md:text-xs font-bold uppercase tracking-widest mt-1">Ledger Rules &amp; Launch Kits</div>
             </div>
-            <div class="text-2xl font-light opacity-50 group-hover:translate-x-1 transition-transform">→</div>
+            <div class="text-2xl font-light opacity-70 group-hover:opacity-100 group-hover:translate-x-1 transition-all">&rarr;</div>
           </a>
 
           <!-- Secondary Action: Simulation -->
-          <a href="/simulation.html" class="group flex items-center justify-between w-full px-6 py-5 bg-white hover:bg-slate-50 border border-slate-200 text-slate-800 transition-all transform hover:-translate-y-1 shadow-sm rounded-xl">
+          <a href="/simulation.html" class="group flex items-center justify-between w-full px-6 py-5 bg-white hover:bg-emerald-50/60 border border-slate-200 hover:border-emerald-300 text-slate-800 transition-all duration-200 transform hover:-translate-y-1 shadow-sm hover:shadow-md rounded-xl">
             <div>
-              <div class="font-bold text-lg uppercase tracking-tight text-slate-900">Run a Practice Week</div>
-              <div class="text-slate-500 text-[10px] md:text-xs font-bold uppercase tracking-widest mt-1">Interactive Ledger Example</div>
+              <div class="font-bold text-lg uppercase tracking-tight text-slate-900 group-hover:text-emerald-800 transition-colors">Run a Practice Week</div>
+              <div class="text-emerald-700/80 text-[10px] md:text-xs font-bold uppercase tracking-widest mt-1">Interactive Ledger Example</div>
             </div>
-            <div class="text-xl font-light text-slate-400 group-hover:text-slate-800 group-hover:translate-x-1 transition-all">→</div>
+            <div class="text-xl font-light text-slate-400 group-hover:text-emerald-700 group-hover:translate-x-1 transition-all">&rarr;</div>
+          </a>
+
+          <!-- Third Action: Philosophy -->
+          <a href="/philosophy.html" class="group flex items-center justify-between w-full px-6 py-5 bg-white hover:bg-sky-50/60 border border-slate-200 hover:border-sky-300 text-slate-800 transition-all duration-200 transform hover:-translate-y-1 shadow-sm hover:shadow-md rounded-xl">
+            <div>
+              <div class="font-bold text-lg uppercase tracking-tight text-slate-900 group-hover:text-sky-800 transition-colors">System Philosophy</div>
+              <div class="text-sky-700/80 text-[10px] md:text-xs font-bold uppercase tracking-widest mt-1">Core Essays &amp; The Power of Enough</div>
+            </div>
+            <div class="text-xl font-light text-slate-400 group-hover:text-sky-700 group-hover:translate-x-1 transition-all">&rarr;</div>
           </a>
         </div>
 
-        <!-- Third Action: Philosophy -->
-          <a href="/philosophy.html" class="group flex items-center justify-between w-full px-6 py-5 bg-white hover:bg-slate-50 border border-slate-200 text-slate-800 transition-all transform hover:-translate-y-1 shadow-sm rounded-xl">
-            <div>
-              <div class="font-bold text-lg uppercase tracking-tight text-slate-900">System Philosophy</div>
-              <div class="text-slate-500 text-[10px] md:text-xs font-bold uppercase tracking-widest mt-1">Core Essays &amp; The Power of Enough</div>
-            </div>
-            <div class="text-xl font-light text-slate-400 group-hover:text-slate-800 group-hover:translate-x-1 transition-all">→</div>
-          </a>
-
         <!-- Contact & Dispatch Links -->
         <div class="pt-4 space-y-3">
-          <a href="/contact.html" class="block w-full px-4 py-4 bg-transparent border border-slate-300 hover:bg-slate-100 transition text-center text-slate-500 hover:text-slate-800 text-xs font-bold uppercase tracking-widest rounded-xl">
+          <a href="/contact.html" class="block w-full px-4 py-4 bg-white/70 border border-slate-300 hover:border-emerald-400 hover:bg-white transition text-center text-slate-600 hover:text-emerald-800 text-xs font-bold uppercase tracking-widest rounded-xl shadow-sm">
             Questions / Need a Custom Blueprint?
           </a>
 
-          <a href="https://www.reddit.com/r/CivicInterlock" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-1.5 text-center text-slate-400 hover:text-slate-700 text-[11px] font-mono uppercase tracking-wider transition py-1">
+          <a href="https://www.reddit.com/r/CivicInterlock" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-1.5 text-center text-slate-500 hover:text-emerald-700 text-[11px] font-mono uppercase tracking-wider transition py-1">
             <span>Find your local node on Reddit</span>
             <span class="text-xs">&rarr;</span>
           </a>
@@ -180,11 +183,11 @@
     </div>
   </main>
   
-<footer class="flex justify-center mt-12 pb-4 gap-6 items-center">
+  <footer class="flex justify-center mt-12 pb-4 gap-6 items-center">
     <span class="text-slate-400 font-mono text-[10px] uppercase tracking-widest">
       Free Neighborhood Infrastructure
     </span>
-    <a href="/constitution.html" class="text-slate-500 hover:text-slate-800 transition font-mono text-[10px] uppercase tracking-widest border-l border-slate-300 pl-6">
+    <a href="/constitution.html" class="text-slate-500 hover:text-emerald-700 transition font-mono text-[10px] uppercase tracking-widest border-l border-slate-300 pl-6">
       [ Local Template ]
     </a>
   </footer>
