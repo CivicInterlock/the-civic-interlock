@@ -50,7 +50,7 @@
             The ledger begins at the end of "Week 1". Three founders have established a physical node in a garage. They donated 42 physical items to stock the store and onboarded 3 members with needs and services to match their own. Three hours of service are traded.
           </p>
           <p class="text-slate-700 text-sm leading-relaxed">
-            Because of the 0.5 minting rule, the store is already sitting on <strong>96.0 RUs</strong> of physical backing, while only <strong>6.0 RUs</strong> are circulating in member hands. The community treasury starts at <strong>4.8 RUs</strong>, building toward its 10% reserve target.
+            Because of the 0.5 minting rule, the store is already sitting on <strong>96.0 RUs</strong> of physical backing, while only <strong>6.0 RUs</strong> are circulating in member hands. The community treasury starts at <strong>0.0 RUs</strong>&mdash;it only fills when members spend RUs at the store, where half are burned and half fund the treasury.
           </p>
         </div>
 
@@ -83,9 +83,7 @@
     <!-- RIGHT: LIVE LEDGER -->
     <div class="lg:col-span-5 bg-white/95 backdrop-blur border border-slate-200 rounded-2xl p-6 md:p-8 shadow-lg sticky top-8">
       <div class="flex items-center justify-between border-b border-slate-200 pb-4 mb-6">
-        <div class="flex items-center gap-2">
-          <span class="text-slate-900 font-black uppercase tracking-widest">Live Ledger</span>
-        </div>
+        <span class="text-slate-900 font-black uppercase tracking-widest">Live Ledger</span>
         <div class="flex items-center gap-2">
           <span id="week-display" class="bg-sky-50 border border-sky-200 text-sky-800 text-[10px] px-2.5 py-1 rounded-md shadow-sm font-bold uppercase tracking-wider">Week 2</span>
           <button onclick="resetSim()" title="Reset Simulator" class="text-[10px] font-bold uppercase tracking-wider text-slate-400 hover:text-slate-700 px-2 py-1 rounded border border-transparent hover:border-slate-200 transition cursor-pointer">
@@ -125,22 +123,21 @@
             <div class="space-y-0.5">
               <div class="flex items-center gap-2">
                 <span class="text-xs text-slate-500 uppercase font-bold tracking-widest">Treasury Reserve</span>
-                <span id="treasury-badge" class="text-[9px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded bg-amber-100 text-amber-800">Building</span>
+                <span id="treasury-badge" class="text-[9px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded bg-amber-100 text-amber-800">Building (&lt;10%)</span>
               </div>
               <span class="text-[10px] text-slate-400 block">10% target / 15% cap of total economy</span>
             </div>
-            <span id="stat-treasury" class="text-3xl font-black text-emerald-600 transition-all duration-300">4.8</span>
+            <span id="stat-treasury" class="text-3xl font-black text-emerald-600 transition-all duration-300">0.0</span>
           </div>
 
           <!-- RESERVE PROGRESS BAR (0% to 15% scale, 10% mark at 66.7%) -->
           <div class="space-y-1">
             <div class="relative h-2.5 w-full bg-slate-100 rounded-full overflow-hidden border border-slate-200/80">
-              <div id="treasury-bar" class="h-full bg-amber-400 transition-all duration-300 rounded-full" style="width: 31.4%;"></div>
-              <!-- 10% Target Marker -->
+              <div id="treasury-bar" class="h-full bg-amber-400 transition-all duration-300 rounded-full" style="width: 0%;"></div>
               <div class="absolute top-0 bottom-0 left-[66.67%] w-0.5 bg-slate-900/40" title="10% Reserve Target"></div>
             </div>
             <div class="flex justify-between text-[10px] font-semibold text-slate-400">
-              <span id="treasury-pct">4.7% of economy</span>
+              <span id="treasury-pct">0.0% of economy</span>
               <span>Target: <strong id="stat-target" class="text-slate-600">10.2</strong> &middot; Cap: <strong id="stat-cap" class="text-slate-600">15.3</strong></span>
             </div>
           </div>
@@ -170,7 +167,7 @@
       members: 6,
       storeRU: 96.0,
       circulatingRU: 6.0,
-      treasuryRU: 4.8,
+      treasuryRU: 0.0,
       totalBurned: 0.0,
       weeklyDonated: 0,
       weeklyCirculated: 0,
@@ -185,238 +182,4 @@
     const elNarrative = document.getElementById('narrative-box');
     const btnAction = document.getElementById('action-btn');
     const elMembers = document.getElementById('stat-members');
-    const elStore = document.getElementById('stat-store');
-    const elCirculating = document.getElementById('stat-circulating');
-    const elTreasury = document.getElementById('stat-treasury');
-    const elRatio = document.getElementById('stat-ratio');
-    const elBurned = document.getElementById('stat-burned');
-    const elWeek = document.getElementById('week-display');
-    const elTreasuryBar = document.getElementById('treasury-bar');
-    const elTreasuryPct = document.getElementById('treasury-pct');
-    const elTreasuryBadge = document.getElementById('treasury-badge');
-    const elTarget = document.getElementById('stat-target');
-    const elCap = document.getElementById('stat-cap');
-
-    function updateDashboard(highlightIds = []) {
-      elMembers.innerText = state.members;
-      elStore.innerText = state.storeRU.toFixed(1);
-      elCirculating.innerText = state.circulatingRU.toFixed(1);
-      elTreasury.innerText = state.treasuryRU.toFixed(1);
-      elBurned.innerText = state.totalBurned.toFixed(1);
-
-      const ratio = state.circulatingRU > 0 ? (state.storeRU / state.circulatingRU) : 0;
-      elRatio.innerText = `${ratio.toFixed(1)} : 1`;
-      elWeek.innerText = `Week ${state.week}`;
-
-      // 10% Target / 15% Cap Reserve Band
-      const totalEconomy = state.storeRU + state.circulatingRU;
-      const targetReserve = totalEconomy * 0.10;
-      const capLimit = totalEconomy * 0.15;
-      const pct = totalEconomy > 0 ? (state.treasuryRU / totalEconomy) * 100 : 0;
-      const barWidth = Math.min(100, (pct / 15) * 100);
-
-      elTarget.innerText = targetReserve.toFixed(1);
-      elCap.innerText = capLimit.toFixed(1);
-      elTreasuryPct.innerText = `${pct.toFixed(1)}% of economy`;
-      elTreasuryBar.style.width = `${barWidth.toFixed(1)}%`;
-
-      if (pct >= 15) {
-        elTreasuryBar.className = 'h-full bg-sky-500 transition-all duration-300 rounded-full';
-        elTreasuryBadge.className = 'text-[9px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded bg-sky-100 text-sky-800';
-        elTreasuryBadge.innerText = 'At 15% Cap';
-      } else if (pct >= 10) {
-        elTreasuryBar.className = 'h-full bg-emerald-500 transition-all duration-300 rounded-full';
-        elTreasuryBadge.className = 'text-[9px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-800';
-        elTreasuryBadge.innerText = '10–15% Healthy';
-      } else {
-        elTreasuryBar.className = 'h-full bg-amber-400 transition-all duration-300 rounded-full';
-        elTreasuryBadge.className = 'text-[9px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded bg-amber-100 text-amber-800';
-        elTreasuryBadge.innerText = 'Building (<10%)';
-      }
-
-      // Flash highlight effect
-      highlightIds.forEach(id => {
-        const el = document.getElementById(id);
-        if (!el) return;
-        el.classList.add('scale-110');
-        setTimeout(() => el.classList.remove('scale-110'), 300);
-      });
-    }
-
-    function writeNarrative(title, paragraphs, badgeStyle = 'emerald') {
-      const badgeColors = {
-        emerald: 'bg-emerald-50 text-emerald-700 border-emerald-200',
-        sky: 'bg-sky-50 text-sky-700 border-sky-200',
-        amber: 'bg-amber-50 text-amber-800 border-amber-200',
-        slate: 'bg-slate-100 text-slate-700 border-slate-200'
-      };
-      const styleClass = badgeColors[badgeStyle] || badgeColors.emerald;
-
-      let html = `<div class="fade-in space-y-4">
-        <span class="inline-block border font-bold text-xs uppercase tracking-widest px-2.5 py-1 rounded-md ${styleClass}">// ${title}</span>`;
-      paragraphs.forEach(p => {
-        html += `<p class="text-slate-700 text-sm leading-relaxed">${p}</p>`;
-      });
-      html += `</div>`;
-      elNarrative.innerHTML = html;
-    }
-
-    function advancePhase() {
-      if (state.phase === 0) {
-        // MONDAY INTAKE
-        const newMembers = Math.floor(Math.random() * 3);
-        const donationValue = Math.floor(Math.random() * 10) + 5;
-        const minted = donationValue * 0.5;
-
-        state.members += newMembers;
-        state.storeRU += donationValue;
-        state.circulatingRU += minted;
-        state.weeklyDonated = donationValue;
-
-        writeNarrative(`Week ${state.week} | Monday Intake`, [
-          `${newMembers > 0 ? newMembers + ' new neighbors joined the guild and completed their seed duties.' : 'No new members joined this week, but existing members dropped off supplies.'}`,
-          `The community checked in Tier 1 and Tier 2 physical goods valued at <strong>${donationValue.toFixed(1)} RUs</strong> into the garage pantry.`,
-          `<strong>The 0.5 Minting Rule kicks in:</strong> The ledger logs <strong>${minted.toFixed(1)} RUs</strong> to the donors. Physical store backing grows twice as fast as circulating credits.`
-        ], 'emerald');
-
-        btnAction.innerText = "Log Mid-Week Trade & Store Checkout \u2192";
-        updateDashboard(['stat-store', 'stat-circulating', 'stat-members']);
-        state.phase = 1;
-
-      } else if (state.phase === 1) {
-        // MID-WEEK TRADE & STORE CHECKOUT (50/50 SPLIT)
-        const hoursWorked = Math.floor(Math.random() * (state.members * 1.5)) + 2;
-        state.weeklyCirculated = hoursWorked;
-
-        // Members redeem RUs at the store (kept proportional to circulating supply)
-        const maxSpend = Math.min(Math.floor(state.storeRU), Math.floor(state.circulatingRU * 0.45));
-        const storeSpent = maxSpend >= 2
-          ? Math.floor(Math.random() * (maxSpend - 1)) + 2
-          : (state.circulatingRU >= 1 && state.storeRU >= 1 ? 1 : 0);
-
-        const burned = storeSpent * 0.5;
-        const toTreasury = storeSpent * 0.5;
-
-        state.storeRU -= storeSpent;
-        state.circulatingRU -= storeSpent;
-        state.treasuryRU += toTreasury;
-        state.totalBurned += burned;
-
-        state.weeklyStoreSpent = storeSpent;
-        state.weeklyBurned = burned;
-        state.weeklyToTreasury = toTreasury;
-
-        writeNarrative(`Week ${state.week} | Mid-Week Trade & Store`, [
-          `Neighbors completed <strong>${hoursWorked} hours</strong> of direct mutual aid (childcare, yard cleanup, and tool loans). At 1 Hour = 1 RU, <strong>${hoursWorked.toFixed(1)} RUs</strong> circulated peer-to-peer with zero fees.`,
-          `At the garage store, members redeemed <strong>${storeSpent.toFixed(1)} RUs</strong> for pantry staples and household supplies.`,
-          `<strong>50/50 Store Split applied:</strong> <span class="text-emerald-700 font-bold">${burned.toFixed(1)} RUs were permanently burned</span> to keep credit supply tight, and <span class="text-sky-700 font-bold">${toTreasury.toFixed(1)} RUs flowed into the Treasury Reserve</span>.`
-        ], 'sky');
-
-        btnAction.innerText = "Resolve Friday Friction \u2192";
-        updateDashboard(['stat-store', 'stat-circulating', 'stat-treasury', 'stat-burned']);
-        state.phase = 2;
-
-      } else if (state.phase === 2) {
-        // FRIDAY FRICTION
-        const events = [
-          { t: "Member No-Show", d: "A neighbor missed a scheduled repair service.", r: "No RUs change hands. Reschedule once and add an internal reliability note.", cost: 0 },
-          { t: "Service Quality Disputed", d: "Two members disagree on whether a job was finished.", r: "Board verifies the original scope. RU is split or a repair path is agreed upon.", cost: 0 },
-          { t: "Item Returned Late", d: "A loaned ladder was kept three days past the return date.", r: "Issue a warning. Add a rental delay note for future checkouts.", cost: 0 },
-          { t: "Item Returned Damaged", d: "A loaned power drill was returned with a broken bit.", r: "The board uses 1.0 RU from the Treasury Reserve to compensate a handy neighbor to repair it.", cost: 1.0 },
-          { t: "Donation Quality Unclear", d: "A neighbor dropped off a box of unverified, tangled cables.", r: "Hold in 'Pending Review' status. Zero RUs credited until it is sorted and shelf-ready.", cost: 0 },
-          { t: "Expired Food in Bundle", d: "A Tier 1 food bundle contained expired canned goods.", r: "Remove items and educate the donor. No penalty unless repeated.", cost: 0 },
-          { t: "Missing Ledger Details", d: "A trade was logged without hours attached.", r: "Accountant flags the entry. No RUs clear until the provider and recipient verify the time.", cost: 0 },
-          { t: "Over-Requesting Help", d: "A member requested 4 services this week without contributing.", r: "Add a request limit. Member must complete a reciprocal task or donation before new requests.", cost: 0 },
-          { t: "Delayed Seed Duty", d: "A newly seeded neighbor hasn't completed their first task.", r: "Status remains 'Pending'. No trading privileges unlock until the first task is finished.", cost: 0 },
-          { t: "Storage Disorganized", d: "The garage node shelves became a mess after a busy weekend.", r: "A steward spends their expiring 1-RU administrative token to compensate a member for organizing.", cost: 0 },
-          { t: "Tool Unavailable", d: "Three members needed the same pressure washer on Saturday.", r: "Institute a physical clipboard reservation system at the node.", cost: 0 },
-          { t: "Asset Maintenance", d: "The productive asset (lawnmower) needs an oil change and new spark plug.", r: "Draw 2.0 RUs from the Treasury Reserve to pay a member to service the machine.", cost: 2.0 },
-          { t: "RU Dispute", d: "A neighbor expected 3 RUs for a job that took 2 hours.", r: "Default to standard rate: 1 Hour = 1 RU. Board settles based on posted scope.", cost: 0 },
-          { t: "Unmet Request", d: "A request for skilled plumbing help went unmet for 2 weeks.", r: "Mark as a 'Recurring Need'. Trigger a targeted recruit attempt to find a plumber.", cost: 0 },
-          { t: "Administrative Overload", d: "The ledger keeper is overwhelmed by the week's volume.", r: "Activate clerk rotation. Delegate ledger logging to an active member for 1 RU compensation.", cost: 0 },
-          { t: "Intake Bypass Attempt", d: "Someone tried to swap items without logging them.", r: "Reject the swap. Explain that unverified goods receive zero backing. Record a concern.", cost: 0 },
-          { t: "Special Valuation Requested", d: "A donor demands 15 RUs for a luxury jacket.", r: "Strictly enforce the Tier 5 cap (max 5 RU payout). Donor may decline to donate.", cost: 0 },
-          { t: "Transportation Gap", d: "Elderly members are struggling to get their Tier 1 food bundles.", r: "Create a recurring driver request. Treasury allocates 1.0 RU to fund a delivery driver.", cost: 1.0 },
-          { t: "Privacy Concern", d: "A member is uncomfortable posting their address on the board.", r: "Move sensitive details to a private verification channel managed by the Liaison.", cost: 0 },
-          { t: "Possible Bad-Faith Behavior", d: "A member is suspected of hoarding rented tools.", r: "Board review. A 4-2 vote places the account on probation until tools are returned.", cost: 0 }
-        ];
-
-        let roll;
-        do { roll = Math.floor(Math.random() * events.length); } while (roll === state.lastFrictionRoll);
-        state.lastFrictionRoll = roll;
-
-        const friction = events[roll];
-        const highlights = [];
-        if (friction.cost > 0) {
-          const paid = Math.min(state.treasuryRU, friction.cost);
-          state.treasuryRU -= paid;
-          state.circulatingRU += paid;
-          highlights.push('stat-treasury', 'stat-circulating');
-        }
-
-        writeNarrative(`Week ${state.week} | Friday Friction`, [
-          `<strong>Event Triggered: ${friction.t}</strong>`,
-          `${friction.d}`,
-          `<span class="text-slate-900 font-bold">Ledger Resolution:</span> ${friction.r}`
-        ], 'amber');
-
-        btnAction.innerText = "Close Sunday Ledger \u2192";
-        updateDashboard(highlights);
-        state.phase = 3;
-
-      } else if (state.phase === 3) {
-        // SUNDAY LEDGER CLOSE (10% TARGET / 15% CAP AUDIT)
-        const totalEconomy = state.storeRU + state.circulatingRU;
-        const targetReserve = totalEconomy * 0.10;
-        const capLimit = totalEconomy * 0.15;
-
-        let reserveStatus = "";
-        const highlights = ['week-display'];
-
-        if (state.treasuryRU > capLimit) {
-          const dischargeAmount = state.treasuryRU - capLimit;
-          state.treasuryRU = capLimit;
-          highlights.push('stat-treasury');
-          reserveStatus = `<span class="text-sky-700 font-bold">15% Cap Reached:</span> The treasury crossed the 15% ceiling (${capLimit.toFixed(1)} RU). <strong>${dischargeAmount.toFixed(1)} RUs</strong> were automatically discharged to fund a community park cleanup and shared tool upkeep, keeping the reserve capped at 15%.`;
-        } else if (state.treasuryRU >= targetReserve) {
-          const pct = (state.treasuryRU / totalEconomy) * 100;
-          reserveStatus = `<span class="text-emerald-700 font-bold">10%&ndash;15% Reserve Band Active:</span> The treasury sits at <strong>${state.treasuryRU.toFixed(1)} RUs</strong> (${pct.toFixed(1)}% of total economy), comfortably above the 10% floor (${targetReserve.toFixed(1)} RU) and below the 15% cap (${capLimit.toFixed(1)} RU).`;
-        } else {
-          const pct = (state.treasuryRU / totalEconomy) * 100;
-          reserveStatus = `<span class="text-amber-700 font-bold">Building Toward 10% Reserve:</span> The treasury sits at <strong>${state.treasuryRU.toFixed(1)} RUs</strong> (${pct.toFixed(1)}% of total economy). The 50/50 store split will continue feeding the reserve until it crosses the 10% target (${targetReserve.toFixed(1)} RU).`;
-        }
-
-        writeNarrative(`Week ${state.week} | Sunday Ledger Close`, [
-          `The ledger closes for the week and administrative tokens expire at midnight to prevent power hoarding.`,
-          `<strong>Weekly Flow Recap:</strong> ${state.weeklyDonated.toFixed(1)} RUs donated to the store &middot; ${state.weeklyStoreSpent.toFixed(1)} RUs redeemed at checkout (${state.weeklyBurned.toFixed(1)} burned / ${state.weeklyToTreasury.toFixed(1)} to treasury).`,
-          reserveStatus
-        ], 'slate');
-
-        state.weeklyDonated = 0;
-        state.weeklyCirculated = 0;
-        state.weeklyStoreSpent = 0;
-        state.weeklyBurned = 0;
-        state.weeklyToTreasury = 0;
-        state.week += 1;
-        state.phase = 0;
-
-        btnAction.innerText = `Begin Week ${state.week}: Monday Intake \u2192`;
-        updateDashboard(highlights);
-      }
-    }
-
-    function resetSim() {
-      state = { ...INITIAL_STATE };
-      writeNarrative('Week 1 Logged', [
-        `The ledger begins at the end of "Week 1". Three founders have established a physical node in a garage. They donated 42 physical items to stock the store and onboarded 3 members with needs and services to match their own. Three hours of service are traded.`,
-        `Because of the 0.5 minting rule, the store is already sitting on <strong>96.0 RUs</strong> of physical backing, while only <strong>6.0 RUs</strong> are circulating in member hands. The community treasury starts at <strong>4.8 RUs</strong>, building toward its 10% reserve target.`
-      ], 'emerald');
-      btnAction.innerText = "Begin Week 2: Monday Intake \u2192";
-      updateDashboard();
-    }
-
-    // Initialize dashboard state on load
-    updateDashboard();
-  </script>
-</body>
-</html>
+    const elStore = document.getElementBy
